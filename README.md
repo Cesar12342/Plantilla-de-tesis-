@@ -1,11 +1,13 @@
-CUED PhD Thesis Template
-========================
+# CUED PhD Thesis Template
+
 > A PhD thesis LyX template for Cambridge University Engineering Department.
 
 ## Author(s)
-*   Krishna Kumar
+
+- Krishna Kumar
 
 ## License
+
 Distributed under MIT License
 
 ## To install LyX styles:
@@ -27,7 +29,7 @@ Distributed under MIT License
 1. create a local directory `mkdir -p ~/texmf/tex/latex`
 
 2. copy `PhDThesisLyX.cls` to the appropriate LaTeX folder, e.g. under linux, copy it to: `~/texmf/tex/latex`
-		`cp PhDThesisLyX.cls ~/texmf/tex/latex`
+   `cp PhDThesisLyX.cls ~/texmf/tex/latex`
 
 3. run `sudo texhash` from the command line
 
@@ -48,11 +50,11 @@ Make sure the University_Crest files (eps + pdf) are in the same folder as your 
 2. Copy `PhDThesisLyX.cls` to `C:\Users\<username>\AppData\Roaming\MiKTeX\<version>\tex\latex` for MikTeX or `C:\texlive\texmf-local\tex\latex` for TexLive
    You may need to create this directory manually, though the parent `tex` directory should already be present.
 
-Run `Start` -> `MikTex` -> `Settings` (or on Windows 8: `<Press Windows Key>`, Type 'settings', choose the non-admin 
-   `Settings` item with MikTex icon) then click `Refresh FNDB`.
+Run `Start` -> `MikTex` -> `Settings` (or on Windows 8: `<Press Windows Key>`, Type 'settings', choose the non-admin
+`Settings` item with MikTex icon) then click `Refresh FNDB`.
 
 Now load Lyx and run: `Tools` -> `Reconfigure`. Once complete you'll receive a notification to restart Lyx.
-Do so then load your `Thesis.lyx` and go to `Document` -> `Settings`. 
+Do so then load your `Thesis.lyx` and go to `Document` -> `Settings`.
 In `Document Class` (item in left sidebar list) In the `Document class` dropdown choose `PhDThesisLyX` (items are in alphabetical order).
 
 ## Using the template
@@ -65,29 +67,27 @@ Go to Document > Settings > LaTeX preamble to modify the title, author, year, de
 
 To set custom options supported by the class file go to Document > Settings > Document class and enter (for example) `a4paper,12pt,numbered,oneside,draft,print` without quotes in the custom field.
 
-***Paper Size***: a4paper / a5paper
+**_Paper Size_**: a4paper / a5paper
 
-`a4paper` (The University of Cambridge PhD thesis guidelines recommends a4 page size - default option) or `a5paper`: A5 Paper size is also allowed as per the Cambridge University Engineering Deparment guidelines for PhD thesis 
+`a4paper` (The University of Cambridge PhD thesis guidelines recommends a4 page size - default option) or `a5paper`: A5 Paper size is also allowed as per the Cambridge University Engineering Deparment guidelines for PhD thesis
 
-***FontSize***: 10pt / 11pt / 12pt
+**_FontSize_**: 10pt / 11pt / 12pt
 
-`11pt` or `12pt`(default): Font Size 10pt is NOT recommended by the University guidelines 
+`11pt` or `12pt`(default): Font Size 10pt is NOT recommended by the University guidelines
 
-***Layout***: `oneside` or `twoside`(default): Printing double side (twoside) or single side.
+**_Layout_**: `oneside` or `twoside`(default): Printing double side (twoside) or single side.
 
-***Mode (print / online)***: Use `print` for print version with appropriate margins and page layout. Leaving the options field blank will activate Online version. 
+**_Mode (print / online)_**: Use `print` for print version with appropriate margins and page layout. Leaving the options field blank will activate Online version.
 
-***draft***: For draft mode without loading any images (same as draft in book) 
+**_draft_**: For draft mode without loading any images (same as draft in book)
 
-
-### Bibliography style: 
+### Bibliography style:
 
 To define document class options like bibliography style (numbered / authoryear) go to Document > Settings > Document classs and include `numbered` or `authoryear` without quotes in the custom field.
 
-* `authoryear`: For author-year citation eg., Krishna (2013)
+- `authoryear`: For author-year citation eg., Krishna (2013)
 
-* `numbered`: (Default Option) For numbered and sorted citation e.g., [1,5,2]
-
+- `numbered`: (Default Option) For numbered and sorted citation e.g., [1,5,2]
 
 ### Choosing the Page Style
 
@@ -95,43 +95,43 @@ To define document class options like bibliography style (numbered / authoryear)
 
 Go to Document > Settings > Document class and include `PageStyleI` or `PageStyleII` in the custom field.
 
-* `default (leave empty)`: For Page Numbers in Header (Left Even, Right Odd) and Chapter Name in Header (Right Even) and Section #. Section Name (Left Odd). Blank Footer.
+- `default (leave empty)`: For Page Numbers in Header (Left Even, Right Odd) and Chapter Name in Header (Right Even) and Section #. Section Name (Left Odd). Blank Footer.
 
-        Header (Even)   : 4                                                 Introduction 
+        Header (Even)   : 4                                                 Introduction
 
         Header (Odd)    : 1.2 Section Name 		   			                5
 
         Footer 		    : Empty
 
-* `PageStyleI`: For Page Numbers in Header (Left Even, Right Odd) and Chapter Name next to the Page Number on Even Side (Left Even). Section Number and Section Name and Page Number in Header on Odd Side (Right Odd). Footer is empty. Layout:
+- `PageStyleI`: For Page Numbers in Header (Left Even, Right Odd) and Chapter Name next to the Page Number on Even Side (Left Even). Section Number and Section Name and Page Number in Header on Odd Side (Right Odd). Footer is empty. Layout:
 
-        Header (Even)   : 4 | Introduction 
+        Header (Even)   : 4 | Introduction
 
         Header (Odd)    :                         			                1.2 Section Name | 5
 
         Footer 		    :                               Empty
 
-* `PageStyleII`: Chapter Name on Even Side (Left Even) in Header. Section Number and Section Name in Header on Odd Side (Right Odd). Page numbering in footer. Layout:
+- `PageStyleII`: Chapter Name on Even Side (Left Even) in Header. Section Number and Section Name in Header on Odd Side (Right Odd). Page numbering in footer. Layout:
 
         Header (Even)   : Introduction
-        
+
         Header (Odd)    : 			   				                        1.2 Section Name
-        
+
         Footer[centered]:                           	3
 
 ### Choosing the Fonts
 
 `PhDThesisLyX` currently supports three fonts `Times`, `fourier` and `Latin Modern (default)`.
 
-*   `times`: (The University of Cambridge guidelines recommend using Times). Specifying times option in the document class will use `mathptpx` or `Times` font with Math Support.
-*   `fourier`: fourier font with math support
-*   `default (empty)`: When no font is specified, `Latin Modern` is used as the default font with Math Support. 
+- `times`: (The University of Cambridge guidelines recommend using Times). Specifying times option in the document class will use `mathptpx` or `Times` font with Math Support.
+- `fourier`: fourier font with math support
+- `default (empty)`: When no font is specified, `Latin Modern` is used as the default font with Math Support.
 
 Go to Document > Settings > Document class and include `times` or `fourier` in the custom field.
 
 ### Nomenclature Definition
 
-* To sort nomenclatures in LyX you can use sort key prefix when entering a new nomenclature entry. In this case a prefix of `g` is used to denote Greek Symbols, followed by `-pi` or `-sort_key`. Use a `-` to separate sort key from the prefixes. 
+- To sort nomenclatures in LyX you can use sort key prefix when entering a new nomenclature entry. In this case a prefix of `g` is used to denote Greek Symbols, followed by `-pi` or `-sort_key`. Use a `-` to separate sort key from the prefixes.
 
 The standard prefixes defined in this class are:
 
@@ -149,10 +149,9 @@ The standard prefixes defined in this class are:
 
 ### Authoryear citation (citing within parentheses)
 
-* LyX by default doesn't support citep (Author, 2014) and only supports citet Author(2014) citation style. Possible work around is to change the order in which the citation styles are called. This works only in LyX 2.1 (or higher)
+- LyX by default doesn't support citep (Author, 2014) and only supports citet Author(2014) citation style. Possible work around is to change the order in which the citation styles are called. This works only in LyX 2.1 (or higher)
 
-* Copy the following code to `Document>>Settings>>Local Layout`:
-
+- Copy the following code to `Document>>Settings>>Local Layout`:
 
         CiteEngine authoryear
             Citep*[][]
@@ -164,7 +163,7 @@ The standard prefixes defined in this class are:
             citeyearpar[][]
             nocite
         End
-        
+
         CiteEngine numerical
             Citep*[][]
             Citet*[][]
@@ -175,8 +174,7 @@ The standard prefixes defined in this class are:
             citeyearpar[][]
             nocite
         End
-    
-## Known Issues or Bugs
- 
-*   If you find any let me know, or even better, patch it and contribute to the development of the LyX Template.
 
+## Known Issues or Bugs
+
+- If you find any let me know, or even better, patch it and contribute to the development of the LyX Template.
