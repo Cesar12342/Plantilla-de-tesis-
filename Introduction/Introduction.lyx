@@ -1,5 +1,5 @@
-#LyX 2.3 created this file. For more info see http://www.lyx.org/
-\lyxformat 544
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -7,11 +7,11 @@
 \textclass UNISSThesisLyX
 \options a4paper,titlepage,12pt,numbered
 \use_default_options false
-\maintain_unincluded_children false
+\maintain_unincluded_children no
 \language spanish
 \language_package default
-\inputencoding auto
-\fontencoding global
+\inputencoding auto-legacy
+\fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
 \font_typewriter "default" "default"
@@ -19,7 +19,9 @@
 \font_default_family default
 \use_non_tex_fonts false
 \font_sc false
-\font_osf false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
 \font_sf_scale 100 100
 \font_tt_scale 100 100
 \use_microtype false
@@ -51,9 +53,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
 \use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Index
 \shortcut idx
 \color #008000
@@ -69,11 +81,17 @@
 \papercolumns 1
 \papersides 1
 \paperpagestyle fancy
+\tablestyle default
 \tracking_changes false
 \output_changes false
+\change_bars false
+\postpone_fragile_content false
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -83,7 +101,6 @@
 status open
 
 \begin_layout Plain Layout
-
 
 \backslash
 chapter*{INTRODUCCIÓN
@@ -102,7 +119,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 section*{
 \backslash
@@ -120,7 +136,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 addcontentsline{toc}{chapter}{INTRODUCCIÓN}
 \end_layout
@@ -130,194 +145,298 @@ addcontentsline{toc}{chapter}{INTRODUCCIÓN}
 
 \end_layout
 
-\begin_layout Section*
-Antecedentes
+\begin_layout Standard
+El desarrollo tecnológico y la evolución de las plataformas web han transformado estructuralmente la gestión operativa y académica en las Instituciones de Educación Superior (IES).
+ En las últimas décadas,
+ la expansión de los servicios digitales ha llevado a las universidades a adoptar una pluralidad de aplicaciones web destinadas a resolver necesidades operativas específicas.
+ No obstante,
+ esta adopción progresiva ha generado de manera recurrente una acusada fragmentación tecnológica,
+ caracterizada por la proliferación de sistemas aislados e independientes para la administración de los procesos institucionales
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Hadi2025"
+literal "true"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-Contiene una explicación de los principales aspectos que condujeron a la
- realización de la investigación, a modo de antecedentes y justificación.
- 
-\end_layout
-
-\begin_layout Section*
-Planteamiento del problema 
-\end_layout
-
-\begin_layout Standard
-Escribir el problema científico para caer en las preguntas de investigación.
-\end_layout
-
-\begin_layout Enumerate
-Pregunta 1
-\end_layout
-
-\begin_layout Enumerate
-Pregunta 2
-\end_layout
-
-\begin_layout Enumerate
-Pregunta 3
-\end_layout
-
-\begin_layout Subsection*
-Objetivo general
+Tales aplicaciones suelen ser desarrolladas en momentos diferentes por distintos equipos,
+ empleando pilas tecnológicas heterogéneas,
+ modelos de datos duplicados o divergentes y esquemas de autenticación no centralizados.
+ Esta dispersión operativa no solo incrementa de manera exponencial los costos de mantenimiento y la deuda técnica acumulada,
+ sino que degradan severamente la experiencia de usuario de estudiantes,
+ docentes y personal administrativo al obligarlos a interactuar con múltiples interfaces inconexas y manejar credenciales dispersas.
 \end_layout
 
 \begin_layout Standard
-Aquí va el objetivo general.
-\end_layout
+En el ámbito de la ingeniería de software,
+ la respuesta tradicional ante la acumulación de sistemas legados fue la consolidación en grandes aplicaciones monolíticas.
+ Si bien la arquitectura monolítica tradicional empaqueta la lógica de negocio,
+ las interfaces de usuario y los mecanismos de acceso a datos en un único proceso ejecutable —
+simplificando el desarrollo inicial y los despliegues tempranos—
+,
+ presenta severas limitaciones de escalabilidad y mantenibilidad conforme el sistema crece en complejidad.
+ El acoplamiento estrecho provoca que un fallo en un componente no crítico pueda detener la plataforma completa,
+ mientras que la necesidad de escalar horizontalmente requiere replicar la aplicación completa,
+ ocasionando un uso ineficiente de los recursos de infraestructura
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Hassan2024,Tapia2020,Megargel2020"
+literal "true"
 
-\begin_layout Subsection*
-Objetivos específicos
-\end_layout
+\end_inset
 
-\begin_layout Enumerate
-Objetivo 1
-\end_layout
-
-\begin_layout Enumerate
-Objetivo 2
-\end_layout
-
-\begin_layout Enumerate
-Objetivo 3
-\end_layout
-
-\begin_layout Subsection*
-Justificación y principales contribuciones de la investigación
+.
 \end_layout
 
 \begin_layout Standard
-Aquí van las justificaciones y contribuciones.
-\end_layout
+Para superar estos cuellos de botella,
+ la literatura científica registra la evolución hacia patrones modulares y distribuidos,
+ tales como el monolito modular ( Modular Monolith ),
+ la arquitectura orientada a servicios (SOA),
+ las arquitecturas de microservicios (MSA) y las soluciones de integración en la capa de presentación mediante Micro-Frontends respaldados por el patrón Backend for Frontend (BFF)
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Shablii2023,MicrosoftAzure2026,Maksimchenko2025"
+literal "true"
 
-\begin_layout Section*
-Hipótesis de investigación
-\end_layout
+\end_inset
 
-\begin_layout Standard
-Aquí va la hipótesis.
-\end_layout
-
-\begin_layout Section*
-Estructura de la investigación
-\end_layout
-
-\begin_layout Standard
-Aquí se describe la estructura en capítulos y anexos.
+.
 \end_layout
 
 \begin_layout Standard
-Aunque no posee actualmente fuentes para justificar sus hipótesis, el profesor
- de filología clásica Richard McClintock asegura que su uso se remonta a
- los impresores de comienzos del siglo XVI.
- Su uso en algunos editores de texto muy conocidos en la actualidad ha dado
- al texto lorem ipsum nueva popularidad.
+El diseño e implementación de un sistema web unificado para la gestión universitaria exige una evaluación metódica de los patrones arquitectónicos para determinar la topología óptima de integración.
+ La selección de una arquitectura de software en el contexto de la educación superior no debe guiarse por tendencias tecnológicas del mercado,
+ sino por una alineación rigurosa entre las restricciones presupuestarias y operativas de la institución,
+ la madurez del equipo de desarrollo,
+ las métricas de calidad esperadas y la dinámica de cargas de tráfico estacionales extremadamente variables que caracterizan a los ciclos académicos.
 \end_layout
 
 \begin_layout Standard
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
- Nullam nec ipsum massa.
- Maecenas consectetur vestibulum felis, eu placerat elit luctus in.
- Ut turpis mi, bibendum ac venenatis in, sollicitudin ultricies odio.
- Nam vel erat felis.
- Fusce sapien risus, blandit ut pulvinar sit amet, porttitor vel nunc.
- Mauris purus mi, porta sit amet pharetra nec, bibendum tincidunt justo.
- Maecenas nec tellus et quam hendrerit tempus.
- Fusce ornare mi sed orci volutpat consectetur.
- In sed lectus eget nisl scelerisque ullamcorper.
- Lorem ipsum dolor sit amet, consectetur adipiscing elit.
- Nullam suscipit laoreet sollicitudin.
- Nullam id nisi enim.
- Praesent congue scelerisque nulla eu lacinia.
+Las instituciones universitarias experimentan patrones de demanda caracterizados por ráfagas de tráfico intensas concentradas en ventanas acotadas de tiempo —
+tales como los periodos de inscripción de asignaturas o la publicación masiva de calificaciones—
+ seguidas de etapas prolongadas de inactividad.
+ En una arquitectura monolítica tradicional,
+ responder a estos picos de demanda exige sobredimensionar la totalidad del servidor,
+ consumiendo recursos de infraestructura ineficientemente.
+ Por el contrario,
+ si bien la descomposición en microservicios permite escalar de manera elástica únicamente los componentes afectados por la ráfaga,
+ también traslada la complejidad desde el código de la aplicación hacia la capa de red.
+ Para instituciones de educación superior con personal técnico acotado o sin prácticas maduras de integración y despliegue continuos (CI/CD),
+ la administración de entornos distribuidos complejos con múltiples bases de datos puede generar parálisis operativa y aumentar la latencia debido a los múltiples saltos de red ( network hops )
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Shadija2017,Waseem2021,Tapia2020"
+literal "true"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere
- cubilia Curae; Phasellus ligula dolor, lobortis at pharetra a, rhoncus
- quis tortor.
- Nulla et urna elit.
- Ut suscipit, velit at mattis tempor, arcu justo malesuada sem, nec aliquet
- justo lacus non neque.
- Mauris erat neque, rhoncus nec gravida at, viverra in erat.
- Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
- inceptos himenaeos.
- Pellentesque interdum odio ac odio varius semper eu eget sapien.
- Phasellus ac lacus vel risus faucibus faucibus eget vitae quam.
- Ut ultricies, dui eget consequat lobortis, dolor eros tempor diam, quis
- viverra dolor tortor ac lorem.
+Por tanto,
+ resulta de vital importancia establecer un marco de decisión arquitectónico y una evaluación comparativa fundamentada en estándares internacionales de calidad del software como la norma ISO/IEC 25010:2023 y métodos de evaluación estructural como ATAM ( Architecture Tradeoff Analysis Method ).
+ Este enfoque permite a las instituciones ponderar cuantitativa y cualitativamente los intercambios ( trade-offs ) entre mantenibilidad,
+ eficiencia de rendimiento,
+ seguridad e interoperabilidad,
+ facilitando una ruta de migración evolutiva sostenible mediante patrones como el estrangulador ( Strangler Fig Pattern )
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Haoues2017"
+literal "true"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-Vestibulum aliquet luctus lacus, dignissim viverra felis molestie vel.
- Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
- inceptos himenaeos.
- Duis convallis enim et elit lobortis ullamcorper.
- Mauris ornare faucibus arcu, et tempus arcu fringilla et.
- Proin commodo volutpat velit, vel blandit augue vehicula dictum.
- Aenean adipiscing velit a diam aliquam dapibus.
- Donec eget odio quam.
- Suspendisse eget tortor nec tellus suscipit semper.
- Etiam aliquet porta rhoncus.
- Fusce ac justo nec sem hendrerit porta.
+En las plataformas web universitarias actuales se observa una tensión continua entre la necesidad de modernizar e integrar los servicios y las restricciones reales de gobernanza de TI,
+ capacidad de cómputo y competencia técnica de los equipos de desarrollo.
+ La evidencia empírica en el ámbito educativo muestra que la migración directa hacia arquitecturas de microservicios finamente granulados puede ocasionar sobrecostos operativos y degradación en la latencia de procesamiento en entornos de baja o mediana concurrencia debido al consumo de red entre servicios
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Hassan2024,Osman2022"
+literal "true"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-Integer mattis laoreet congue.
- Mauris tincidunt, neque non tempor blandit, arcu tellus pharetra eros,
- eu rhoncus ipsum libero ac tellus.
- Sed sed massa ac odio feugiat ornare.
- Etiam sit amet tortor felis.
- Praesent justo massa, posuere in condimentum ultricies, pharetra id purus.
- Duis tempus nisl vitae ante ullamcorper pretium.
- Suspendisse potenti.
- Pellentesque ullamcorper, ante sed imperdiet vestibulum, ante ligula volutpat
- mauris, a imperdiet nisl ligula ut nulla.
- Integer ut turpis sem, eget adipiscing tortor.
- Quisque cursus augue at sem iaculis eu facilisis tellus placerat.
- Duis ullamcorper facilisis sodales.
+Por ejemplo,
+ evaluaciones empíricas demuestran que en operaciones de autenticación e inicio de sesión la latencia se optimiza de 120 ms en estructuras monolíticas a 105 ms en estructuras modularizadas en memoria,
+ mientras que las consultas de catálogo pasan de 200 ms a 180 ms y la generación de reportes de 500 ms a 450 ms.
+ Asimismo,
+ el 92% de los ingenieros de software consultados en estudios del sector percibe que las labores de depuración y mantenimiento se simplifican de forma sustancial bajo estructuras desacopladas por dominios,
+ y un 85% afirma que la separación clara de responsabilidades fomenta la colaboración interdepartamental
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Hadi2025"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-Sed commodo, lorem sed dapibus posuere, elit ante elementum elit, a tristique
- leo neque non mi.
- Aliquam est risus, vulputate rhoncus consequat nec, semper sit amet elit.
- Curabitur odio purus, vulputate vel commodo ut, malesuada a felis.
- Integer sed tristique risus.
- Nunc arcu odio, tempus eu lacinia ac, fringilla sit amet neque.
- Donec semper, metus eget malesuada dignissim, mauris turpis commodo mauris,
- at imperdiet nunc dolor sit amet erat.
- Sed ut pretium leo.
- Nam rhoncus tellus vitae felis euismod sit amet vestibulum nisi rhoncus.
- Pellentesque ornare egestas dui ac ullamcorper.
- Donec imperdiet laoreet purus molestie porttitor.
- Mauris pellentesque faucibus justo, quis ornare risus viverra sed.
- Suspendisse potenti.
- Nulla vel mauris id nulla ullamcorper mollis.
- Curabitur cursus ullamcorper arcu eu pretium.
- Ut tempor auctor magna sed pulvinar.
+Sin embargo,
+ el desacoplamiento de la capa de datos continúa siendo el desafío principal en las migraciones de sistemas legados.
+ Romper bases de datos relacionales compartidas sin una planificación basada en el Diseño Guiado por el Dominio ( Domain-Driven Design - DDD) compromete la integridad transaccional y la coherencia de la información.
+ Ante la ausencia de pautas claras ajustadas al contexto universitario,
+ las instituciones corren el riesgo de adoptar soluciones sobredimensionadas o de mantener monolitos no estructurados que perpetúan la deuda técnica
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Hassan2024,Osman2022"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-Vestibulum nec sapien quis sapien sagittis blandit.
- Integer placerat gravida lacus et posuere.
- Nullam lacus sapien, fringilla sed euismod sagittis, vehicula quis purus.
- Mauris mauris quam, sodales at iaculis facilisis, pulvinar non lectus.
- Maecenas at sagittis sapien.
- Mauris nec leo mi, vel molestie elit.
- Mauris turpis nisi, gravida eget facilisis sit amet, lacinia ut turpis.
- Cras consequat tellus eu dolor sodales cursus.
- Maecenas sodales, nunc id commodo porttitor, augue libero tempus est, non
- semper diam metus quis nisi.
- Suspendisse ac metus nulla.
- Nullam scelerisque dolor eu neque dictum a molestie odio eleifend.
- Nulla rutrum nisl a ipsum mollis id adipiscing lorem suscipit.
- In dolor magna, gravida ut pretium quis, semper at ipsum.
- Fusce venenatis augue ac leo faucibus tempus.
- Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
- inceptos himenaeos.
- Vestibulum pharetra feugiat arcu id imperdiet.
+A partir de la situación problemática descrita,
+ se formula el siguiente Problema de Investigación :
+\end_layout
+
+\begin_layout Standard
+¿Cómo evaluar y seleccionar el patrón arquitectónico de software óptimo para la integración de sistemas web universitarios,
+ de modo que se maximice la mantenibilidad y la eficiencia de rendimiento bajo las restricciones operativas e infraestructurales de las instituciones de educación superior?
+\end_layout
+
+\begin_layout Standard
+Para dar respuesta al problema de investigación se formuló el siguiente objetivo general:
+\end_layout
+
+\begin_layout Standard
+Desarrollar un marco de decisión arquitectónico y un análisis comparativo entre estilos de arquitectura de software (Monolito Tradicional,
+ Monolito Modular,
+ Microservicios y Micro-Frontends con BFF/Module Federation),
+ fundamentado en el estándar de calidad ISO/IEC 25010:2023 y el método ATAM,
+ para la integración y modernización de sistemas web universitarios.
+\end_layout
+
+\begin_layout Standard
+Para el cumplimiento del objetivo propuesto,
+ se definen los siguientes objetivos específicos:
+\end_layout
+
+\begin_layout Standard
+1.
+ Analizar los fundamentos teóricos,
+ patrones y metodologías de arquitectura de software web (Monolito,
+ Monolito Modular,
+ SOA,
+ Microservicios,
+ Micro-Frontends) y los modelos de evaluación de calidad del software (ISO/IEC 25010:2023 y ATAM) aplicables a instituciones de educación superior.
+\end_layout
+
+\begin_layout Standard
+2.
+ Establecer una taxonomía comparativa que evalúe las propiedades de aislamiento de datos,
+ cohesión,
+ acoplamiento,
+ escalabilidad,
+ latencia de red y complejidad operacional entre los distintos estilos arquitectónicos.
+\end_layout
+
+\begin_layout Standard
+3.
+ Caracterizar empíricamente el comportamiento y los patrones de demanda estacional en plataformas de educación superior,
+ analizando métricas de rendimiento,
+ reusabilidad de software y mantenibilidad informadas en la literatura del dominio.
+\end_layout
+
+\begin_layout Standard
+4.
+ Diseñar una arquitectura unificada e integradora basada en la agregación de frontend ( Micro-Frontends con Module Federation en Webpack 5 y capa BFF ) y un backend evolucionable,
+ acompañada de una hoja de ruta de migración evolutiva fundamentada en el patrón estrangulador ( Strangler Fig Pattern ) y límites de dominio ( Bounded Contexts ).
+\end_layout
+
+\begin_layout Standard
+5.
+ Validar la aplicabilidad del marco de decisión mediante la definición de escenarios de utilidad ATAM y árboles de decisión adaptados a las capacidades institucionales de las universidades.
+\end_layout
+
+\begin_layout Standard
+Para el desarrollo riguroso de la presente investigación se emplean los siguientes métodos científicos:
+\end_layout
+
+\begin_layout Standard
+• Método Analítico-Sintético :
+ Permite descomponer los atributos de calidad definidos por la norma ISO/IEC 25010:2023 (adecuación funcional,
+ eficiencia de rendimiento,
+ mantenibilidad,
+ seguridad,
+ compatibilidad y flexibilidad) y analizar de manera aislada los componentes de cada patrón arquitectónico,
+ sintéticamente reuniendo los resultados para construir el marco de decisión y la matriz de intercambios ( trade-offs ).
+\end_layout
+
+\begin_layout Standard
+• Método Histórico-Lógico :
+ Facilita el estudio de la evolución cronológica de las arquitecturas de software web —
+desde las primeras aplicaciones monolíticas legadas hasta los patrones modernos de monolito modular,
+ microservicios y micro-frontends—
+,
+ identificando la lógica subyacente a las transformaciones técnicas y las necesidades emergentes del sector educativo.
+\end_layout
+
+\begin_layout Standard
+• Método Inductivo-Deductivo :
+ Permite inferir principios generales de decisión arquitectónica a partir del análisis de antecedentes empíricos y casos de estudio universitarios concretos,
+ para posteriormente deducir recomendaciones de diseño e integración aplicables a la arquitectura unificada propuesta.
+\end_layout
+
+\begin_layout Standard
+Estructura de la Investigación
+\end_layout
+
+\begin_layout Standard
+Para dar respuesta al problema formulado y alcanzar los objetivos trazados,
+ la presente investigación se estructura en los siguientes capítulos:
+\end_layout
+
+\begin_layout Standard
+• Capítulo 1:
+ Fundamentos teóricos,
+ metodológicos y tecnológicos .
+ Aborda la revisión de la literatura sobre patrones arquitectónicos web,
+ el estado del arte de la migración de sistemas monolíticos a arquitecturas modulares y distribuidas,
+ la evaluación de reusabilidad de software en educación superior y los estándares internacionales de calidad de software (ISO/IEC 25010:2023 y ATAM).
+\end_layout
+
+\begin_layout Standard
+• Capítulo 2:
+ Taxonomía comparativa,
+ análisis empírico y marco de evaluación arquitectónica .
+ Presenta el análisis cualitativo y cuantitativo comparando el monolito tradicional,
+ monolito modular,
+ SOA,
+ microservicios y micro-núcleo ( Microkernel ).
+ Incluye la evaluación de métricas empíricas de rendimiento bajo cargas estacionales,
+ la evaluación de acoplamiento de datos y la formulación del marco de decisión basado en árboles de utilidad ATAM.
+\end_layout
+
+\begin_layout Standard
+• Capítulo 3:
+ Propuesta de arquitectura unificada,
+ patrones de integración y hoja de ruta de migración .
+ Define la topología arquitectónica recomendada para el sistema unificado universitario,
+ integrando soluciones de frontend desacoplado ( Micro-Frontends con Module Federation y BFF ) y guiando la migración progresiva del backend mediante el patrón estrangulador ( Strangler Fig Pattern ) en cuatro fases estructuradas.
+\end_layout
+
+\begin_layout Standard
+• Conclusiones y Recomendaciones .
+ Sintetiza los hallazgos principales derivados de la investigación,
+ responde a las preguntas planteadas y expone las recomendaciones prácticas para su adopción en instituciones de educación superior y futuras líneas de desarrollo.
 \end_layout
 
 \end_body

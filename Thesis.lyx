@@ -1,5 +1,5 @@
-#LyX 2.3 created this file. For more info see http://www.lyx.org/
-\lyxformat 544
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -21,14 +21,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage[spanish, es-tabla]{babel}
-\title{Título de la tesis \\ Title of the thesis in english}
-\author{Autor: Nombre del autor}
+\title{Propuesta de una arquitectura de micro-servicios para los sistemas web de la universidad de Sancti Spíritus "José Martí Pérez" \\ Proposal for a microservivices architecture for the web systems of the university of Sancti Spíritus "José Martí Pérez"}
+\author{Autor: César Alejandro Pérez Montero}
 \dept{DEPARTAMENTO DE INGENIERÍA INFORMÁTICA}
 \career{CARRERA: INGENIERÍA INFORMÁTICA}
 \university{Universidad de Sancti Spíritus «José Martí Pérez»}
 %\crest{\includegraphics[height=0.75\textwidth]{../Figs/uniss-logo-largo.png}}
 \crest{\includegraphics[width=1\textwidth]{../Figs/logo-uniss-FCTE.png}}
-\advisor{Tutor: Nombre del primer tutor \\ Nombre del segundo tutor}
+\advisor{Tutor: Ing.Msc Julio Companioni Martínez}
 \degree{Ingeniero Informático}
 %\college{Facultad de Matemática Física y Computación}
 \degreedate{Sancti Spíritus, 2020 \\ Copyright \copyright UNISS}
@@ -39,11 +39,11 @@
 \end_preamble
 \options letterpaper,12pt,authoryear,times,nottoc,PageStyleII,print,oneside,algoruled
 \use_default_options false
-\maintain_unincluded_children false
+\maintain_unincluded_children no
 \language spanish
 \language_package default
-\inputencoding auto
-\fontencoding global
+\inputencoding auto-legacy
+\fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
 \font_typewriter "default" "default"
@@ -51,7 +51,9 @@
 \font_default_family default
 \use_non_tex_fonts false
 \font_sc false
-\font_osf false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
 \font_sf_scale 100 100
 \font_tt_scale 100 100
 \use_microtype false
@@ -61,6 +63,8 @@
 \output_sync 0
 \bibtex_command default
 \index_command default
+\float_placement class
+\float_alignment class
 \paperfontsize default
 \spacing onehalf
 \use_hyperref false
@@ -83,9 +87,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
 \use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Index
 \shortcut idx
 \color #008000
@@ -101,11 +115,17 @@
 \papercolumns 1
 \papersides 2
 \paperpagestyle default
+\tablestyle default
 \tracking_changes false
 \output_changes false
+\change_bars false
+\postpone_fragile_content false
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -117,13 +137,13 @@ status open
 \begin_layout Plain Layout
 
 \series bold
-Plantilla de tesis de grado Departamento de Ingeniería Informática de la
- UNISS en \SpecialChar LyX
+Plantilla de tesis de grado Departamento de Ingeniería Informática de la UNISS en \SpecialChar LyX
 2.3
 \end_layout
 
 \begin_layout Plain Layout
-basado en: 
+basado en:
+ 
 \series bold
 Cambridge University Engineering Department Thesis Template ported to \SpecialChar LyX
 2.0,
@@ -131,12 +151,12 @@ Cambridge University Engineering Department Thesis Template ported to \SpecialCh
 \end_layout
 
 \begin_layout Plain Layout
-Autor: Alain Pereira Toledo y Luis Quintero Domínguez
+Autor:
+ Alain Pereira Toledo y Luis Quintero Domínguez
 \end_layout
 
 \begin_layout Plain Layout
-********************************************************************************
-********************************
+****************************************************************************************************************
 \end_layout
 
 \begin_layout Plain Layout
@@ -153,14 +173,17 @@ Document > Settings > \SpecialChar LaTeX
 \family default
  para modificar el 
 \family sans
-título, autor, año, departamento
+título,
+ autor,
+ año,
+ departamento
 \family default
-, etc.
+,
+ etc.
 \end_layout
 
 \begin_layout Plain Layout
-********************************************************************************
-********************************
+****************************************************************************************************************
 \end_layout
 
 \begin_layout Plain Layout
@@ -170,8 +193,8 @@ Opciones de personalización
 \end_layout
 
 \begin_layout Plain Layout
-Para establecer las opciones de personalizaciones permitidas por el archivo
- de la clase, ir a 
+Para establecer las opciones de personalizaciones permitidas por el archivo de la clase,
+ ir a 
 \family sans
 Document > Settings > Document
 \family default
@@ -199,36 +222,41 @@ a4paper,12pt,numbered,oneside,print
 \series bold
 Tamaño de hoja
 \series default
-: a4paper / a5paper / letterpaper
+:
+ a4paper / a5paper / letterpaper
 \end_layout
 
 \begin_layout Plain Layout
-`letterpaper', es decir, la hoja tamaño Carta es la más disponible, no obstante,
+`letterpaper',
+ es decir,
+ la hoja tamaño Carta es la más disponible,
+ no obstante,
  la clase de \SpecialChar LaTeX
- ofrece la posibilidad de generar el documento en las dimensiones
- correspondientes a la A4 y A5.
- La Comisión Nacional de Grados Científicos (CNGC) acepta tanto el formato
- Carta como el A4.
+ ofrece la posibilidad de generar el documento en las dimensiones correspondientes a la A4 y A5.
+ La Comisión Nacional de Grados Científicos (CNGC) acepta tanto el formato Carta como el A4.
 \end_layout
 
 \begin_layout Plain Layout
 
 \series bold
-Tamaño de fuente: 
+Tamaño de fuente:
+ 
 \series default
 10pt / 11pt / 12pt
 \end_layout
 
 \begin_layout Plain Layout
-`11pt' or `12pt'(default): El tamaño de fuente 10pt no se recomienda por
- las normas cubanas, sino 12pt.
+`11pt' or `12pt'(default):
+ El tamaño de fuente 10pt no se recomienda por las normas cubanas,
+ sino 12pt.
  
 \end_layout
 
 \begin_layout Plain Layout
 
 \series bold
-Layout: 
+Layout:
+ 
 \series default
 `
 \series bold
@@ -238,7 +266,8 @@ oneside
 \series bold
 twoside
 \series default
-'(default): Impresión a doble cara o a una cara.
+'(default):
+ Impresión a doble cara o a una cara.
 \end_layout
 
 \begin_layout Plain Layout
@@ -246,8 +275,9 @@ twoside
 \series bold
 Modo (print / online)
 \series default
-: Use `print' para la versión de impresión, con los márgenes y diseño de
- página (layout) apropiados.
+:
+ Use `print' para la versión de impresión,
+ con los márgenes y diseño de página (layout) apropiados.
  Dejar en blanco el campo de la opción activará la version Online.
  
 \end_layout
@@ -257,12 +287,14 @@ Modo (print / online)
 \series bold
 draft
 \series default
-: para modo borrador, sin cargar ninguna imagen (similar al borrador de
- libro)
+:
+ para modo borrador,
+ sin cargar ninguna imagen (similar al borrador de libro)
 \end_layout
 
 \begin_layout Plain Layout
-Nota: la opción 
+Nota:
+ la opción 
 \family sans
 nottoc
 \family default
@@ -270,14 +302,14 @@ nottoc
 \end_layout
 
 \begin_layout Plain Layout
-********************************************************************************
-********************************
+****************************************************************************************************************
 \end_layout
 
 \begin_layout Plain Layout
 
 \series bold
-Estilo bibliográfico: 
+Estilo bibliográfico:
+ 
 \end_layout
 
 \begin_layout Plain Layout
@@ -310,7 +342,8 @@ authoryear
 \end_inset
 
  sin comillas en el campo de personalización.
- Por defecto, aparece 
+ Por defecto,
+ aparece 
 \begin_inset Quotes eld
 \end_inset
 
@@ -318,14 +351,14 @@ authoryear
 \begin_inset Quotes erd
 \end_inset
 
-, que es el apropiado para la norma Harvard, estilo en el que aparecen las
- referencias y el recomendado.
+,
+ que es el apropiado para la norma Harvard,
+ estilo en el que aparecen las referencias y el recomendado.
  La CNGC acepta el estilo bibliográfico de preferencia del autor.
 \end_layout
 
 \begin_layout Plain Layout
-********************************************************************************
-********************************
+****************************************************************************************************************
 \end_layout
 
 \begin_layout Plain Layout
@@ -339,8 +372,9 @@ Page Style
 \series bold
 default (leave empty)
 \series default
-': For Page Numbers in Header (Left Even, Right Odd) and Chapter Name in
- Header (Right Even) and Section Name (Left Odd).
+':
+ For Page Numbers in Header (Left Even,
+ Right Odd) and Chapter Name in Header (Right Even) and Section Name (Left Odd).
  Blank Footer.
  
 \end_layout
@@ -350,7 +384,8 @@ default (leave empty)
 \series bold
 `PageStyleI'
 \series default
-: Chapter Name next & Page Number on Even Side (Left Even).
+:
+ Chapter Name next & Page Number on Even Side (Left Even).
  Section Name & Page Number in Header on Odd Side (Right Odd).
  Footer is empty.
  
@@ -361,14 +396,14 @@ default (leave empty)
 \series bold
 `PageStyleII'
 \series default
-: Chapter Name on Even Side (Left Even) in Header.
+:
+ Chapter Name on Even Side (Left Even) in Header.
  Section Number % and Section Name in Header on Odd Side (Right Odd).
  Page numbering in footer 
 \end_layout
 
 \begin_layout Plain Layout
-********************************************************************************
-********************************
+****************************************************************************************************************
 \end_layout
 
 \begin_layout Plain Layout
@@ -382,9 +417,9 @@ Fuente
 \series bold
 times
 \series default
-`: (Las normas recomiendan Times New Roman).
- Specifying times option in the document class will use `mathptpx` or `Times`
- font with Math Support.
+`:
+ (Las normas recomiendan Times New Roman).
+ Specifying times option in the document class will use `mathptpx` or `Times` font with Math Support.
  
 \end_layout
 
@@ -393,7 +428,8 @@ times
 \series bold
 fourier
 \series default
-`: fourier font with math support
+`:
+ fourier font with math support
 \end_layout
 
 \begin_layout Plain Layout
@@ -401,8 +437,9 @@ fourier
 \series bold
 default (empty)
 \series default
-`: When no font is specified, `Latin Modern` is used as the default font
- with Math Support.
+`:
+ When no font is specified,
+ `Latin Modern` is used as the default font with Math Support.
  
 \end_layout
 
@@ -412,12 +449,12 @@ Vaya a
 Document > Settings > Document class
 \family default
  e incluya `times` or `fourier` en el campo de personalizaciones.
- Por defecto, está incluido `times`.
+ Por defecto,
+ está incluido `times`.
 \end_layout
 
 \begin_layout Plain Layout
-********************************************************************************
-********************************
+****************************************************************************************************************
 \end_layout
 
 \begin_layout Plain Layout
@@ -434,12 +471,10 @@ Logo
 status open
 
 \begin_layout Plain Layout
-
 % Title Page
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 begin{romanpages}
@@ -447,13 +482,11 @@ begin{romanpages}
 
 \begin_layout Plain Layout
 
-
 \backslash
 begin{titlepage}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 maketitle
@@ -461,13 +494,11 @@ maketitle
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{titlepage}
 \end_layout
 
 \begin_layout Plain Layout
-
 % FrontMatter
 \end_layout
 
@@ -480,6 +511,7 @@ end{titlepage}
 \begin_inset CommandInset include
 LatexCommand include
 filename "Copyright/Copyright.lyx"
+literal "true"
 
 \end_inset
 
@@ -487,6 +519,7 @@ filename "Copyright/Copyright.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Dedication/Dedication.lyx"
+literal "true"
 
 \end_inset
 
@@ -497,6 +530,7 @@ filename "Dedication/Dedication.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Acknowledgements/Acknowledgements.lyx"
+literal "true"
 
 \end_inset
 
@@ -507,6 +541,7 @@ filename "Acknowledgements/Acknowledgements.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Abstract/Abstract.lyx"
+literal "true"
 
 \end_inset
 
@@ -519,7 +554,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 renewcommand{
 \backslash
@@ -527,21 +561,18 @@ abstract}{
 \end_layout
 
 \begin_layout Plain Layout
-
 	
 \backslash
 cleardoublepage
 \end_layout
 
 \begin_layout Plain Layout
-
 	
 \backslash
 setsinglecolumn
 \end_layout
 
 \begin_layout Plain Layout
-
 	
 \backslash
 chapter*{
@@ -552,7 +583,6 @@ Large ABSTRACT}
 \end_layout
 
 \begin_layout Plain Layout
-
 	
 \backslash
 thispagestyle{empty}}
@@ -569,6 +599,7 @@ thispagestyle{empty}}
 \begin_inset CommandInset include
 LatexCommand include
 filename "Abstract_EN/Abstract_EN.lyx"
+literal "true"
 
 \end_inset
 
@@ -580,8 +611,8 @@ filename "Abstract_EN/Abstract_EN.lyx"
 status open
 
 \begin_layout Plain Layout
-
-% List of Contents, Figures and Tables
+% List of Contents,
+ Figures and Tables
 \end_layout
 
 \end_inset
@@ -594,12 +625,10 @@ status open
 status open
 
 \begin_layout Plain Layout
-
 %Ver documentación del paquete tocbibind para manipular los índices
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 renewcommand{
@@ -608,7 +637,6 @@ listtablename}{TABLAS}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 renewcommand{
@@ -619,7 +647,6 @@ contentsname}{
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 renewcommand{
@@ -667,20 +694,16 @@ LatexCommand tableofcontents
 status open
 
 \begin_layout Plain Layout
-
 % To print nomenclature
 \end_layout
 
 \begin_layout Plain Layout
-
 % 
 \backslash
-printnomenclature[space] %space can be set as 2.5cm between symbol and descriptio
-n
+printnomenclature[space] %space can be set as 2.5cm between symbol and description
 \end_layout
 
 \begin_layout Plain Layout
-
 %
 \backslash
 printnomencl
@@ -688,18 +711,15 @@ printnomencl
 
 \begin_layout Plain Layout
 
-
 \backslash
 end{romanpages}
 \end_layout
 
 \begin_layout Plain Layout
-
 % Main matter
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 setcounter{page}{1}
@@ -714,6 +734,7 @@ setcounter{page}{1}
 \begin_inset CommandInset include
 LatexCommand include
 filename "Introduction/Introduction.lyx"
+literal "true"
 
 \end_inset
 
@@ -724,6 +745,7 @@ filename "Introduction/Introduction.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Chapter1/Chapter1.lyx"
+literal "true"
 
 \end_inset
 
@@ -734,6 +756,7 @@ filename "Chapter1/Chapter1.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Chapter2/Chapter2.lyx"
+literal "true"
 
 \end_inset
 
@@ -744,6 +767,7 @@ filename "Chapter2/Chapter2.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Chapter3/Chapter3.lyx"
+literal "true"
 
 \end_inset
 
@@ -754,6 +778,7 @@ filename "Chapter3/Chapter3.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Conclusions/Conclusions.lyx"
+literal "true"
 
 \end_inset
 
@@ -764,6 +789,7 @@ filename "Conclusions/Conclusions.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Recomendations/Recomendations.lyx"
+literal "true"
 
 \end_inset
 
@@ -775,7 +801,6 @@ filename "Recomendations/Recomendations.lyx"
 status open
 
 \begin_layout Plain Layout
-
 % Back matter
 \end_layout
 
@@ -796,8 +821,9 @@ status open
 \begin_inset CommandInset bibtex
 LatexCommand bibtex
 btprint "btPrintCited"
-bibfiles "References/references tesis,References/references tesis-2,References/references"
+bibfiles "References/referemcias"
 options "dcu"
+encoding "default"
 
 \end_inset
 
@@ -810,7 +836,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 renewcommand{
 \backslash
@@ -819,7 +844,6 @@ appendixname}{ANEXO}
 
 \begin_layout Plain Layout
 
-
 \backslash
 renewcommand{
 \backslash
@@ -827,7 +851,6 @@ appendixtocname}{ANEXOS}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 renewcommand{
@@ -847,13 +870,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 addappheadtotoc
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 clearpage
@@ -872,6 +893,7 @@ clearpage
 \begin_inset CommandInset include
 LatexCommand include
 filename "Appendix1/Appendix1.lyx"
+literal "true"
 
 \end_inset
 
@@ -882,6 +904,7 @@ filename "Appendix1/Appendix1.lyx"
 \begin_inset CommandInset include
 LatexCommand include
 filename "Appendix2/Appendix2.lyx"
+literal "true"
 
 \end_inset
 
